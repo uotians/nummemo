@@ -1,0 +1,24 @@
+{
+  "name": "nummemo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm -r run test",
+    "build:server": "pnpm --filter nummemo-server build",
+    "start:server": "pnpm --filter nummemo-server start",
+    "dev:web": "pnpm --filter nummemo-web dev",
+    "dev:both": "concurrently \"pnpm start:server\" \"pnpm dev:web\"",
+    "dev:server": "pnpm --filter nummemo-server dev",
+    "dev:hot": "concurrently \"pnpm dev:server\" \"pnpm dev:web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "workspaces": [
+    "web",
+    "server"
+  ]
+}
